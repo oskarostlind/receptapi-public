@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Startsida",
+      "description": "receptapi.se – det besökaren ser först. {antal} ersätts med antalet recept och {gratisgrans} med anrop/dag utan nyckel.",
+      "blocks": [
+        { "key": "hero.title", "type": "text", "label": "Huvudrubrik", "help": "H1 på startsidan. Max ca 60 tecken.", "default": "Svenska recept som strukturerad data. Ett API." },
+        { "key": "hero.body", "type": "text", "label": "Ingress", "help": "Under rubriken. {antal} blir antalet recept, t.ex. 11 794.", "default": "{antal} recept med normaliserade ingredienser, allergener enligt EU:s 14, steg med timers och portionsdata som går att skala. Byggt för matappar, matkassar, handel och AI-agenter." },
+        { "key": "hero.cta_primary", "type": "text", "label": "Knapp 1 (till dokumentationen)", "default": "Läs dokumentationen" },
+        { "key": "hero.cta_secondary", "type": "text", "label": "Knapp 2 (till priser)", "default": "Se priser" },
+        { "key": "hero.note", "type": "text", "label": "Liten text under knapparna", "help": "{gratisgrans} blir antal anrop per dag utan nyckel.", "default": "Testa utan nyckel: {gratisgrans} anrop per dag. Attribution krävs på gratisnivån." },
+
+        { "key": "features.title", "type": "text", "label": "Rubrik: det du får", "default": "Det du får i varje svar" },
+        { "key": "features.1.title", "type": "text", "label": "Fördel 1 – rubrik", "default": "Varulager-klara ingredienser" },
+        { "key": "features.1.body", "type": "text", "label": "Fördel 1 – text", "default": "Varje ingrediensrad är parsad till mängd, enhet och en normaliserad ingrediens med kategori (frukt & grönt, mejeri, skafferi …) och alias. Direkt användbart för inköpslistor och lagerkoppling." },
+        { "key": "features.2.title", "type": "text", "label": "Fördel 2 – rubrik", "default": "Allergener enligt EU:s 14" },
+        { "key": "features.2.body", "type": "text", "label": "Fördel 2 – text", "default": "Gluten, mjölk, ägg, nötter, jordnötter, soja, fisk, kräftdjur, blötdjur, selleri, senap, sesam, svaveldioxid och lupin – per ingrediens och sammanslaget per recept." },
+        { "key": "features.3.title", "type": "text", "label": "Fördel 3 – rubrik", "default": "Portionsskalning" },
+        { "key": "features.3.body", "type": "text", "label": "Fördel 3 – text", "default": "Numeriska mängder och portionsantal gör att du skalar 4 → 6 portioner i en rad kod. Densitet per ingrediens för att gå från dl till gram." },
+        { "key": "features.4.title", "type": "text", "label": "Fördel 4 – rubrik", "help": "{antal} blir antalet recept.", "default": "{antal} recept, i tillväxt" },
+        { "key": "features.4.body", "type": "text", "label": "Fördel 4 – text", "default": "Vardagsmat, bakning, högtider. Varje recept har kategori, taggar, svårighetsgrad, tider, steg med timers och länk till källan." },
+
+        { "key": "curl.title", "type": "text", "label": "Rubrik: första anropet", "default": "Första anropet tar tio sekunder" },
+        { "key": "curl.body", "type": "richtext", "label": "Text: första anropet", "default": "Inget konto behövs för att prova. Skicka en nyckel i `x-api-key` när du vill ha högre gränser. Allt är vanlig JSON över HTTPS med CORS påslaget." },
+        { "key": "curl.link", "type": "text", "label": "Länktext till dokumentationen", "default": "Alla endpoints i dokumentationen" },
+
+        { "key": "sample.title", "type": "text", "label": "Rubrik: exempelrecept", "default": "Ur receptbanken" },
+        { "key": "sample.link", "type": "text", "label": "Länktext: alla recept", "default": "Alla recept" },
+
+        { "key": "trust.title", "type": "text", "label": "Rubrik: hur datan är framtagen", "default": "Hur datan är framtagen" },
+        { "key": "trust.body", "type": "richtext", "label": "Text: hur datan är framtagen", "help": "Markdown. Länkar skrivs [text](/priser).", "default": "Alla beskrivningar och instruktioner i ReceptAPI är våra egna omskrivningar. Det som hämtas från publika receptsajter är faktauppgifter – ingredienser, mängder, tider, portioner – som i sig inte är upphovsrättsskyddade. Varje recept anger sin källa och länkar dit.\n\nVi hämtar inte och distribuerar inte källornas bilder. Fält som `text_status` talar om för dig om texten är omskriven eller bara består av extraherade fakta, och `verified` om receptet är kontrollerat av oss.\n\nGratisnivån kräver synlig attribution. Vill du använda datan utan attribution, i white-label eller ladda ner hela banken? [Se nivåer och datalicens](/priser)." }
+      ]
+    },
+    {
+      "slug": "priser",
+      "title": "Priser",
+      "description": "receptapi.se/priser. Själva priserna och anropsgränserna styrs av Stripe och ändras i koden, inte här.",
+      "blocks": [
+        { "key": "title", "type": "text", "label": "Rubrik", "default": "Priser" },
+        { "key": "intro", "type": "text", "label": "Ingress", "default": "Alla nivåer ger samma data. Skillnaden är hur många anrop du får per dag, om attribution krävs och vilken support som ingår. Alla priser exklusive moms. Ingen bindningstid." },
+        { "key": "tier.free.for", "type": "text", "label": "Free – passar för", "default": "Hobbyprojekt, prototyper, agenter" },
+        { "key": "tier.indie.for", "type": "text", "label": "Indie – passar för", "default": "Små appar och sajter" },
+        { "key": "tier.pro.for", "type": "text", "label": "Pro – passar för", "default": "Produkter i drift" },
+        { "key": "tier.business.for", "type": "text", "label": "Business – passar för", "default": "Handel, matkassar, white-label" },
+        { "key": "license.title", "type": "text", "label": "Rubrik: datalicens", "default": "Datalicens" },
+        { "key": "license.body", "type": "text", "label": "Text: datalicens", "default": "Vill du ha hela banken som export (JSON/CSV) för egen hosting, träning av modeller eller offline-bruk? Vi offererar per användningsområde, med eller utan löpande uppdateringar." },
+        { "key": "license.cta", "type": "text", "label": "Knapp: datalicens", "default": "Begär offert" },
+        { "key": "nokey.title", "type": "text", "label": "Rubrik: utan nyckel", "default": "Utan nyckel" },
+        { "key": "nokey.body", "type": "text", "label": "Text: utan nyckel", "help": "{gratisgrans} blir antal anrop per dag utan nyckel.", "default": "Du kan anropa API:et helt utan nyckel, {gratisgrans} anrop per dag och IP-adress, med samma attributionskrav som Free. Bra för att testa, eller för AI-agenter som slår upp ett recept då och då." },
+        { "key": "footnote", "type": "text", "label": "Text längst ner", "help": "Kontaktadressen läggs till automatiskt efter texten.", "default": "Betalning med kort via Stripe, månadsvis utan bindningstid. Faktura (30 dagar) för Business på begäran. Priser exkl. moms. Vi svarar normalt inom en arbetsdag på" }
+      ]
+    },
+    {
+      "slug": "nyheter",
+      "title": "Nyheter",
+      "description": "receptapi.se/nyheter. Själva nyheterna skrivs under Inlägg.",
+      "blocks": [
+        { "key": "title", "type": "text", "label": "Rubrik", "default": "Nyheter" },
+        { "key": "intro", "type": "text", "label": "Ingress", "default": "Nya recept, nya fält och ändringar i API:et." },
+        { "key": "empty", "type": "text", "label": "Text när inga nyheter finns", "default": "Inga nyheter publicerade ännu." }
+      ]
+    },
+    {
+      "slug": "allmant",
+      "title": "Sidfot",
+      "description": "Syns längst ner på alla sidor.",
+      "blocks": [
+        { "key": "footer.about", "type": "text", "label": "Sidfot – om ReceptAPI", "default": "Svenska recept som strukturerad data. Recepttexterna är våra egna; fakta är hämtade från angivna källor och varje recept länkar till sin ursprungskälla." },
+        { "key": "footer.legal", "type": "text", "label": "Sidfot – rad under copyright", "default": "Priser anges exklusive moms." }
+      ]
+    }
+  ],
+  "prune": false
+}

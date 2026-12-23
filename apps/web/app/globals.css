@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f5f1;
+  --surface: #ffffff;
+  --surface-2: #e9ede7;
+  --ink: #15201b;
+  --muted: #5f6b65;
+  --line: #d4dad3;
+  --accent: #a8283b;
+  --accent-ink: #ffffff;
+  --moss: #2f6b4f;
+  --moss-soft: #dcebe1;
+  --code-bg: #15201b;
+  --code-ink: #e6ebe4;
+  --code-key: #f0b6bf;
+  --code-str: #b7dcc3;
+  --code-num: #f3d39b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1512;
+    --surface: #161e1a;
+    --surface-2: #1e2823;
+    --ink: #e8ece6;
+    --muted: #98a59d;
+    --line: #2a3530;
+    --accent: #e06a7a;
+    --accent-ink: #15100f;
+    --moss: #7cc49c;
+    --moss-soft: #1d3328;
+    --code-bg: #0a0f0c;
+    --code-ink: #dfe6dc;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-moss: var(--moss);
+  --color-moss-soft: var(--moss-soft);
+  --color-code-bg: var(--code-bg);
+  --color-code-ink: var(--code-ink);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-plex), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.prose-sv p { margin-bottom: 1em; max-width: 68ch; }
+.prose-sv h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; font-size: 1.6rem; }
+.prose-sv h3 { margin-top: 1.75rem; margin-bottom: 0.5rem; font-size: 1.2rem; }
+.prose-sv ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1em; max-width: 68ch; }
+.prose-sv li { margin-bottom: 0.25em; }
+.prose-sv code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 3px; }
+.prose-sv pre { background: var(--code-bg); color: var(--code-ink); padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6; margin: 1rem 0 1.5rem; }
+.prose-sv pre code { background: none; padding: 0; font-size: inherit; }
+.prose-sv table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
+.prose-sv th, .prose-sv td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose-sv th { font-weight: 600; }
+.prose-sv a { color: var(--accent); text-underline-offset: 3px; text-decoration: underline; }
+
+.code-key { color: var(--code-key); }
+.code-str { color: var(--code-str); }
+.code-num { color: var(--code-num); }
+
+/* Recipe page: ingredient amounts change on scale — subtle highlight once */
+.amount { font-variant-numeric: tabular-nums; }
+
+/* Text från sitecms (richtext → HTML) */
+.cms-text > * + * { margin-top: 1rem; }
+.cms-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.cms-text code { font-family: var(--font-mono); font-size: 0.875rem; }
+.cms-text strong { color: var(--ink); font-weight: 600; }
+.cms-text h2 { font-size: 1.5rem; margin-top: 2rem; color: var(--ink); }
+.cms-text h3 { font-size: 1.25rem; margin-top: 1.5rem; color: var(--ink); }
+.cms-text ul { list-style: disc; padding-left: 1.25rem; }
+.cms-text ol { list-style: decimal; padding-left: 1.25rem; }
+.cms-text li + li { margin-top: 0.25rem; }
+.cms-text img { border-radius: 0.375rem; max-width: 100%; height: auto; }
+.cms-text blockquote { border-left: 2px solid var(--line); padding-left: 1rem; }
